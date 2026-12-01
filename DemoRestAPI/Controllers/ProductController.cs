@@ -1,4 +1,5 @@
-﻿using System;
+using Microsoft.AspNetCore.Authorization;
+using System;
 using System.Collections.Generic;
 using DemoBLL;
 using DemoBLL.BusinessObjects;
@@ -31,6 +32,7 @@ namespace DemoRestAPI.Controllers
             return facade.ProductService.Get(Id);
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpDelete("{Id}")]
         public IActionResult Delete(int Id)
         {
@@ -44,12 +46,14 @@ namespace DemoRestAPI.Controllers
             }
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpPut("{Id}")]
         public ProductBO Put(int id, [FromBody] ProductBO pro)
         {
             return facade.ProductService.Update(pro);
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpPost]
         public ProductBO Post([FromBody] ProductBO pro)
         {

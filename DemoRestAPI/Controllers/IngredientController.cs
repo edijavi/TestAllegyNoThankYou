@@ -1,4 +1,5 @@
-﻿using System;
+using Microsoft.AspNetCore.Authorization;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -35,6 +36,7 @@ namespace DemoRestAPI.Controllers
             return facade.IngredientService.Get(Id);
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpDelete("{Id}")]
         public IActionResult Delete(int Id)
         {
@@ -48,12 +50,14 @@ namespace DemoRestAPI.Controllers
             }
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpPut("{Id}")]
         public IngredientBO Put(int id, [FromBody] IngredientBO ind)
         {
             return facade.IngredientService.Update(ind);
         }
 
+        [Authorize(Policy = "CatalogWrite")]
         [HttpPost]
         public IngredientBO Post([FromBody] IngredientBO ind)
         {
